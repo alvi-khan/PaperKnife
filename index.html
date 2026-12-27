@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Paper Knife</title>
+  <link rel="icon" data-offline-icon="favicon.svg" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyMiIgZmlsbD0iIzFkMWUyYSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwIDUwKSBzY2FsZSgxLjQpIHRyYW5zbGF0ZSgtNTAgLTUwKSI+CiAgICA8cGF0aCBkPSJNMjkgNzAgNDIgNTcgNDkgNjQgMzYgNzdRMjkgODQgMjQgNzlRMjAgNzUgMjkgNzBaIiBmaWxsPSIjYjNhNGRlIi8+CiAgICA8cGF0aCBkPSJNNDIgNTcgNzkgMjBRNzUgNDUgNDkgNjRaIiBmaWxsPSIjZTRlNmYwIi8+CiAgICA8cGF0aCBkPSJNNTAgNTcgNzQgMzAiIHN0cm9rZT0iIzg5ODY5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Ik0zOCA1NSA1MSA2OCIgc3Ryb2tlPSIjYjNhNGRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <a class="brand" href="#" id="home-link" aria-label="Paper Knife home"><img data-offline-icon="logo.svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8c3R5bGU+CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBsaWdodCkgewogICAgICAuaGFuZGxlIHsgZmlsbDogIzcwNThhNTsgfQogICAgICAuZ3VhcmQgeyBzdHJva2U6ICM3MDU4YTU7IH0KICAgICAgLmJsYWRlIHsgZmlsbDogI2I3YmVjYTsgc3Ryb2tlOiAjNTc1ZjcyOyB9CiAgICAgIC5yaWRnZSB7IHN0cm9rZTogIzYyNmI3ZDsgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTApIHNjYWxlKDEuNCkgdHJhbnNsYXRlKC01MCAtNTApIj4KICAgIDxwYXRoIGNsYXNzPSJoYW5kbGUiIGQ9Ik0yOSA3MCA0MiA1NyA0OSA2NCAzNiA3N1EyOSA4NCAyNCA3OVEyMCA3NSAyOSA3MFoiIGZpbGw9IiNiM2E0ZGUiLz4KICAgIDxwYXRoIGNsYXNzPSJibGFkZSIgZD0iTTQyIDU3IDc5IDIwUTc1IDQ1IDQ5IDY0WiIgZmlsbD0iI2U0ZTZmMCIgc3Ryb2tlPSIjODk4NjlkIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGNsYXNzPSJyaWRnZSIgZD0iTTUwIDU3IDc0IDMwIiBzdHJva2U9IiM4OTg2OWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBjbGFzcz0iZ3VhcmQiIGQ9Ik0zOCA1NSA1MSA2OCIgc3Ryb2tlPSIjYjNhNGRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4K" width="32" height="32" alt=""> Paper <span>Knife</span></a>
+      <button type="button" class="button secondary" id="open-file" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> Open file</button>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <input type="file" id="file-input" disabled accept=".eml,message/rfc822" hidden>
+    <section id="welcome" class="welcome">
+      <h1><img data-offline-icon="logo.svg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8c3R5bGU+CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBsaWdodCkgewogICAgICAuaGFuZGxlIHsgZmlsbDogIzcwNThhNTsgfQogICAgICAuZ3VhcmQgeyBzdHJva2U6ICM3MDU4YTU7IH0KICAgICAgLmJsYWRlIHsgZmlsbDogI2I3YmVjYTsgc3Ryb2tlOiAjNTc1ZjcyOyB9CiAgICAgIC5yaWRnZSB7IHN0cm9rZTogIzYyNmI3ZDsgfQogICAgfQogIDwvc3R5bGU+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTApIHNjYWxlKDEuNCkgdHJhbnNsYXRlKC01MCAtNTApIj4KICAgIDxwYXRoIGNsYXNzPSJoYW5kbGUiIGQ9Ik0yOSA3MCA0MiA1NyA0OSA2NCAzNiA3N1EyOSA4NCAyNCA3OVEyMCA3NSAyOSA3MFoiIGZpbGw9IiNiM2E0ZGUiLz4KICAgIDxwYXRoIGNsYXNzPSJibGFkZSIgZD0iTTQyIDU3IDc5IDIwUTc1IDQ1IDQ5IDY0WiIgZmlsbD0iI2U0ZTZmMCIgc3Ryb2tlPSIjODk4NjlkIiBzdHJva2Utd2lkdGg9IjEiLz4KICAgIDxwYXRoIGNsYXNzPSJyaWRnZSIgZD0iTTUwIDU3IDc0IDMwIiBzdHJva2U9IiM4OTg2OWQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBjbGFzcz0iZ3VhcmQiIGQ9Ik0zOCA1NSA1MSA2OCIgc3Ryb2tlPSIjYjNhNGRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4K" width="54" height="54" alt=""><span class="welcome-wordmark">Paper <span>Knife</span></span></h1>
+      <p>Open and read email files directly in your browser.</p>
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 6h21l12 12v40H17a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4ZM38 6v13h12"/><rect x="6" y="29" width="52" height="19" rx="4" fill="currentColor" stroke="none"/><text x="32" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-accent)" stroke="none">EML</text></svg></div>
+        <h2>Drop an EML file here</h2>
+        <p>or choose a file from your device</p>
+        <button type="button" class="button primary" id="choose-file" disabled>Choose file</button>
+        <span class="file-hint">.eml files · One file at a time</span>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 22 7-4V6l-7-4-7 4v12z"/><path d="m9 12 2 2 4-4"/></svg> Your email stays on your device. No uploads or remote images.</p>
+      <a class="github-link" href="https://github.com/alvi-khan/PaperKnife" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub (opens in a new tab)" title="View on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+    </section>
+    <div class="notice" id="status" role="status" aria-live="polite" hidden></div>
+    <button class="button secondary" id="cancel-parse" type="button" hidden>Cancel reading</button>
+    <article id="reader" class="reader" hidden>
+      <div class="reader-toolbar"><div class="filename"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 6h21l12 12v40H17a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4ZM38 6v13h12"/><rect x="6" y="29" width="52" height="19" rx="4" fill="currentColor" stroke="none"/><text x="32" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-accent)" stroke="none">EML</text></svg><span id="filename" dir="auto"></span><span id="file-size" class="muted"></span></div><button type="button" class="text-button" id="close-file">Close email</button></div>
+      <div class="message-card">
+        <h1 id="subject" dir="auto" tabindex="-1"></h1>
+        <div class="message-header">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div class="sender-info"><div class="sender-line"><strong id="sender-name" dir="auto"></strong><bdi id="sender-address" dir="ltr" class="header-address"></bdi></div>
+            <details id="details">
+              <summary><span id="recipient-summary"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+              <div class="header-mode-row">
+                <label class="header-mode">
+                  <span aria-hidden="true">Simple</span>
+                  <input id="header-mode" type="checkbox" role="switch" aria-label="Technical headers" aria-controls="header-details raw-header-source" aria-describedby="technical-header-notice">
+                  <span aria-hidden="true">Technical</span>
+                </label>
+                <span id="technical-header-notice" class="header-shortening-note" role="status" hidden></span>
+              </div>
+              <dl id="header-details"></dl>
+              <pre id="raw-header-source" dir="ltr" tabindex="0" hidden></pre>
+            </details>
+          </div>
+          <time id="date" class="muted"></time>
+        </div>
+        <div id="header-warning" class="image-notice" role="status" hidden></div>
+        <section id="attachment-section" class="attachments" aria-labelledby="attachment-heading" hidden>
+          <div class="attachment-heading-row"><h2 id="attachment-heading">Attachments</h2><span id="attachment-omission" class="contextual-notice" role="status" hidden></span></div>
+          <div id="attachment-list" class="attachment-list"></div>
+          <div id="attachment-status" class="contextual-notice" role="status" hidden></div>
+        </section>
+        <div id="render-progress" class="image-notice render-progress" hidden>
+          <span id="render-status" role="status" aria-live="polite"></span>
+          <button id="stop-render" class="button secondary" type="button" hidden>Stop rendering</button>
+        </div>
+        <div id="resource-notice" class="image-notice body-notices" role="status" hidden></div>
+        <iframe id="email-body" title="Email message body" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </article>
+    <noscript><p class="notice">JavaScript is required to read email files in your browser.</p></noscript>
+  </main>
+  <dialog id="link-dialog" class="link-dialog" aria-labelledby="link-title" aria-describedby="link-warning">
+    <h2 id="link-title">Open external link?</h2>
+    <p id="link-warning"></p>
+    <div class="link-destination"><span class="muted">Destination</span><strong id="link-host" dir="ltr"></strong><span id="link-address" dir="ltr"></span></div>
+    <p id="link-copy-status" role="status" aria-live="polite" class="muted"></p>
+    <div class="dialog-actions"><button type="button" class="button secondary" id="link-copy">Copy link</button><button type="button" class="button secondary" id="link-cancel" autofocus>Cancel</button><button type="button" class="button primary" id="link-continue">Continue</button></div>
+  </dialog>
+  <dialog id="attachment-dialog" class="link-dialog" aria-labelledby="attachment-dialog-title" aria-describedby="attachment-dialog-notice">
+    <h2 id="attachment-dialog-title">Download flagged attachment?</h2>
+    <p id="attachment-dialog-notice">This file has safety warnings and has not been malware-scanned. Download only if you trust it.</p>
+    <div class="link-destination">
+      <span class="muted">Filename</span><strong id="attachment-confirm-name" dir="auto"></strong>
+      <span class="muted">Final extension</span><bdi id="attachment-confirm-extension" dir="ltr"></bdi>
+      <span class="muted">Declared MIME type (unverified)</span><bdi id="attachment-confirm-mime" dir="ltr"></bdi>
+      <span class="muted">File size</span><span id="attachment-confirm-size"></span>
+    </div>
+    <ul id="attachment-confirm-risks"></ul>
+    <div class="dialog-actions"><button type="button" class="button secondary" id="attachment-cancel" autofocus>Cancel</button><button type="button" class="button primary" id="attachment-continue">Download anyway</button></div>
+  </dialog>
+  <div id="drag-overlay" class="drag-overlay" hidden><div>Drop your EML file to open it</div></div>
+</body>
+</html>

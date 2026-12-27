@@ -1,0 +1,40 @@
+From: =?UTF-8?Q?Example_Sender?= <sender@example.com>
+To: Reader <reader@example.com>
+Cc: Team <team@example.com>
+Date: Sun, 27 Dec 2026 09:30:00 +0600
+Subject: =?UTF-8?Q?Project_update_=E2=80=93_review?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-example"
+
+--mixed-example
+Content-Type: multipart/related; boundary="related-example"
+
+--related-example
+Content-Type: multipart/alternative; boundary="alternative-example"
+
+--alternative-example
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello, this is a sample email.=20
+Please review the attached report.
+--alternative-example
+Content-Type: text/html; charset=UTF-8
+
+<html><head><style>p{color:#333} @import url(https://example.invalid/stylesheet.css);</style></head><body><h2>Project update</h2><p>Hello, this is a sample email.</p><p>Please review the attached report.</p><img src="cid:logo@example.com" alt="Embedded image" width="24" height="24"><img src="https://example.invalid/tracking.png" alt="External image"><a href="https://example.com" ping="https://example.invalid/ping">Example link</a><script>document.body.textContent='SCRIPT RAN'</script><iframe src="https://example.invalid/frame"></iframe><a href="javascript:alert(1)">Unsafe link</a></body></html>
+--alternative-example--
+--related-example
+Content-Type: image/png; name="logo.png"
+Content-Disposition: inline; filename="logo.png"
+Content-ID: <logo@example.com>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==
+--related-example--
+--mixed-example
+Content-Type: text/plain; name="report.txt"
+Content-Disposition: attachment; filename="report.txt"
+Content-Transfer-Encoding: base64
+
+SGVsbG8gZnJvbSB0aGUgYXR0YWNobWVudCEK
+--mixed-example--

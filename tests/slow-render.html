@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manual slow rendering test</title>
+  <style>
+    :root{color-scheme:dark;--page:#181820;--text:#e5e5ef;--accent:#b5a5df;--on-accent:#181820;--border:#454550;background:var(--page);color:var(--text)}
+    @media(prefers-color-scheme:light){:root{color-scheme:light;--page:#f7f7fb;--text:#272536;--accent:#7058a5;--on-accent:#fff;--border:#e0deeb}}
+    body{font:16px system-ui,sans-serif;margin:24px}
+    h1{font-size:24px;margin:0 0 8px}p{line-height:1.5}
+    button{padding:10px 16px;cursor:pointer;font:inherit;border-radius:6px;border:0;background:var(--accent);color:var(--on-accent)}
+    iframe{width:100%;height:75vh;border:1px solid var(--border);border-radius:8px;margin-top:16px;background:var(--page)}
+  </style>
+</head>
+<body>
+  <h1>Slow rendering test</h1>
+  <p>This local-only test delays a harmless sample by 15 seconds. The regular viewer should reveal Stop rendering after two seconds. Click it to see the plain-text fallback, or wait to see the formatted HTML.</p>
+  <button id="run" disabled>Load delayed sample</button>
+  <p id="status" role="status">Loading the local viewer…</p>
+  <iframe id="viewer" title="Paper Knife under test" hidden></iframe>
+  <script type="module">
+    const sample = `From: Rendering Test <test@example.invalid>
+To: Reader <reader@example.invalid>
+Subject: Slow rendering and plain-text fallback test
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="slow-render-test"
+
+--slow-render-test
+Content-Type: text/plain; charset=utf-8
+
+PLAIN-TEXT FALLBACK
+If you stopped formatted rendering, this is the expected result.
+The email remains readable.
+
+--slow-render-test
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html><body>
+<h1 style="color:#24775b">FORMATTED HTML VIEW</h1>
+<p style="font-weight:bold">This is the expected result if rendering finishes.</p>
+<p>The email remains readable.</p>
+</body></html>
+--slow-render-test--
+`;
+    const frame = document.getElementById('viewer');
+    const run = document.getElementById('run');
+    const status = document.getElementById('status');
+    if (!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) {
+      status.textContent = 'This test is available only through the local preview server.';
+    } else {
+      frame.addEventListener('load', () => {
+        run.disabled = false;
+        status.textContent = 'Ready. Click Load delayed sample.';
+      });
+      frame.hidden = false;
+      frame.src = '../';
+      run.addEventListener('click', () => {
+        const win = frame.contentWindow;
+        const doc = win.document;
+        // Restore the original timer after delaying exactly the first
+        // cooperative renderer yield. No change to production code or limits.
+        const nativeTimeout = win.setTimeout.bind(win);
+        const restore = () => { win.setTimeout = nativeTimeout; };
+        win.setTimeout = (fn, delay, ...args) => {
+          if (delay === 0 && !doc.getElementById('render-progress').hidden) {
+            restore();
+            return nativeTimeout(fn,15000,...args);
+          }
+          return nativeTimeout(fn,delay,...args);
+        };
+        const input = doc.getElementById('file-input');
+        doc.getElementById('close-file').click();
+        const transfer = new win.DataTransfer();
+        transfer.items.add(new win.File([sample.replace(/\n/g,'\r\n')], '19-slow-render-fallback.eml', {type:'message/rfc822'}));
+        input.files = transfer.files;
+        input.dispatchEvent(new win.Event('change',{bubbles:true}));
+        status.textContent = 'Sample loaded. Wait two seconds, then use Stop rendering in the viewer below.';
+        // Keep a second test from stacking delayed timers on the same viewer.
+        run.disabled = true;
+        nativeTimeout(() => {
+          restore();
+          run.disabled = false;
+          status.textContent = 'Ready for another test.';
+        },17000);
+      });
+    }
+  </script>
+</body>
+</html>

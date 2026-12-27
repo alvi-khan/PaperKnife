@@ -1,0 +1,7 @@
+From: Reader <reader@example.com>
+To: Recipient <recipient@example.com>
+Subject: Plain text email
+Content-Type: text/plain; charset=UTF-8
+
+Hello <script>alert(1)</script>!
+Visit https://example.com for details.

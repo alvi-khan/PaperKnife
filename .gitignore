@@ -1,0 +1,23 @@
+# Private email files (retain only the checked-in synthetic fixtures)
+*.[eE][mM][lL]
+!/tests/plain.eml
+!/tests/sample.eml
+
+# Local development and test artifacts
+node_modules/
+coverage/
+*.log
+*.tmp
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
